@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d1b">
+<title>Masharibs Video Downloader</title>
+<style>
+:root{color-scheme:dark;--bg:#080d1b;--panel:#111a2d;--muted:#9aa8c3;--line:#26344f;--purple:#a855f7;--blue:#38bdf8;--green:#34d399}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 80% 0%,#34205d 0,transparent 36%),radial-gradient(ellipse at 0% 100%,#102b55 0,transparent 38%),var(--bg);color:#f7f8ff;font:15px Inter,system-ui,Segoe UI,sans-serif}
+header{text-align:center;padding:34px 16px 16px}.eyebrow{color:#aab5ce;letter-spacing:.24em;font-size:10px;font-weight:800;text-transform:uppercase}h1{font-size:clamp(29px,6vw,48px);margin:9px 0 6px;letter-spacing:-1.5px}h1 span{background:linear-gradient(90deg,#d8a7ff,#7bc8ff);background-clip:text;color:transparent}.sub{color:var(--muted);margin:0 auto;max-width:600px;line-height:1.55}
+main{width:min(980px,94vw);margin:12px auto 60px}.panel{background:linear-gradient(145deg,rgba(21,31,53,.96),rgba(12,19,34,.96));border:1px solid rgba(169,190,230,.16);border-radius:22px;padding:clamp(17px,4vw,30px);box-shadow:0 24px 80px #0007}
+.inputrow{display:flex;gap:9px;padding:6px;background:#080f20;border:1px solid #34415d;border-radius:14px;margin-top:22px}.inputrow:focus-within{border-color:var(--purple);box-shadow:0 0 0 3px #a855f722}input,select{background:transparent;border:0;outline:0;color:white;min-width:0;font:inherit}input{flex:1;padding:9px}input::placeholder{color:#74829f}button,.btn{border:0;border-radius:11px;padding:12px 17px;color:white;font-weight:800;background:linear-gradient(100deg,#9333ea,#2563eb);cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}.platforms{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.chip{font-size:12px;color:#c9d5ed;border:1px solid #34415d;background:#121d32;border-radius:999px;padding:7px 11px}
+.notice{font-size:12px;color:#9eabc4;line-height:1.5;margin:15px 2px 0}.hidden{display:none!important}
+.result{margin-top:18px;display:grid;grid-template-columns:minmax(0, .9fr) minmax(0,1.1fr);gap:22px}.thumb{width:100%;aspect-ratio:16/9;object-fit:cover;background:#202c43;border-radius:14px;border:1px solid #34415d}.placeholder{aspect-ratio:16/9;border-radius:14px;background:linear-gradient(135deg,#27234c,#16375b);display:grid;place-items:center;font-size:40px}.meta{color:var(--muted);font-size:13px;line-height:1.6;margin-top:12px}.title{font-weight:800;font-size:18px;line-height:1.35;margin:0 0 8px;overflow-wrap:anywhere}.stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.stat{background:#0b1427;border:1px solid #2a3852;border-radius:10px;padding:8px 10px;font-size:12px;color:#bdc9e0}.controls{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.controls label{font-size:12px;color:var(--muted);display:grid;gap:6px;flex:1;min-width:130px}.controls select{padding:11px;background:#0b1427;border:1px solid #34415d;border-radius:10px}.controls select option{background:#111a2d}
+.progressbox{margin-top:16px;padding:15px;border:1px solid #2b3a56;border-radius:14px;background:#0b1427}.bar{height:10px;background:#27334a;border-radius:30px;overflow:hidden;margin:10px 0}.fill{height:100%;width:0;background:linear-gradient(90deg,#a855f7,#38bdf8);transition:width .25s}.progressline{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:#b8c6df}.status{font-size:13px;color:#d9e2f5}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.secondary{background:#1a2942;border:1px solid #354664}.error{color:#ff8c9c}.success{color:#75e8b5}.filehost{margin-top:18px;border-top:1px solid #293750;padding-top:16px}.filehost p{color:var(--muted);font-size:13px;line-height:1.5}.footer{text-align:center;color:#73819c;font-size:11px;margin:20px 8px}
+@media(max-width:680px){header{padding-top:26px}.result{grid-template-columns:1fr}.inputrow{gap:4px;padding:4px}.inputrow input{font-size:13px}.inputrow button{padding:11px 12px;font-size:12px}.panel{border-radius:17px}.controls{display:grid;grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">Fast · Simple · Direct</div><h1>Masharibs <span>Video Downloader</span></h1><p class="sub">Paste a supported link, inspect available media, choose a format and download to your device.</p></header>
+<main>
+<section class="panel">
+  <h2 style="margin:0;font-size:21px">Paste your link</h2>
+  <div class="inputrow"><input id="url" type="url" placeholder="Paste YouTube, Instagram, TikTok or file-host link…" autocomplete="off" spellcheck="false"><button id="inspect">Check link</button></div>
+  <div class="platforms"><span class="chip">YouTube</span><span class="chip">Instagram</span><span class="chip">TikTok</span><span class="chip">Playlists</span><span class="chip">Pixeldrain</span><span class="chip">Gofile</span><span class="chip">Buzzheavier</span><span class="chip">UploadHaven</span></div>
+  <p class="notice">No sign-in, no Appwrite Storage and no browser download history. Processing uses temporary server files only; these are deleted after download or cleanup. Availability depends on the source platform.</p>
+  <p id="message" class="notice" role="status"></p>
+</section>
+<section id="result" class="panel hidden" style="margin-top:16px">
+  <div class="result">
+    <div><img id="thumb" class="thumb hidden" alt="Video thumbnail"><div id="placeholder" class="placeholder">▶</div><div id="stats" class="stats"></div></div>
+    <div>
+      <h2 id="title" class="title">Media details</h2><div id="channel" class="meta"></div><div id="duration" class="meta"></div>
+      <div class="controls">
+        <label>Download type<select id="kind"><option value="video">Video</option><option value="audio">Audio (MP3)</option><option value="playlist">Playlist ZIP</option></select></label>
+        <label>Video quality<select id="quality"><option value="best">Best available</option><option value="1080">Up to 1080p</option><option value="720">Up to 720p</option><option value="480">Up to 480p</option><option value="360">Up to 360p</option></select></label>
+      </div>
+      <button id="download">Start download</button>
+      <div id="progressbox" class="progressbox hidden"><div class="progressline"><span id="state">Preparing…</span><b id="percent">0%</b></div><div class="bar"><div id="fill" class="fill"></div></div><div class="progressline"><span id="amount">Waiting for data</span><span id="speed"></span></div></div>
+      <div class="actions"><a id="save" class="btn hidden" href="#" download>Download file</a><button id="reset" class="secondary">Check another link</button></div>
+    </div>
+  </div>
+</section>
+<section id="hostbox" class="panel filehost hidden">
+  <h3 style="margin:0">Download from the original file host</h3><p id="hosttext"></p><a id="hostlink" class="btn" target="_blank" rel="noopener noreferrer">Open original download page</a>
+</section>
+<div class="footer">Use only for content you own or are authorized to download. Respect copyright and each platform’s terms.</div>
+</main>
+<script>
+const $=s=>document.querySelector(s);let activeJob=null,pollTimer=null;
+function msg(t,cls=""){const e=$("#message");e.textContent=t;e.className="notice "+cls}
+function fmt(n){if(!Number.isFinite(n))return "Unknown";let u=["B","KB","MB","GB"];let i=0;while(n>=1024&&i<3){n/=1024;i++}return n.toFixed(i?1:0)+" "+u[i]}
+function reset(){if(pollTimer)clearTimeout(pollTimer);activeJob=null;$("#result").classList.add("hidden");$("#hostbox").classList.add("hidden");$("#url").value="";$("#progressbox").classList.add("hidden");$("#save").classList.add("hidden");msg("")}
+$("#reset").onclick=reset;
+$("#inspect").onclick=async()=>{
+ const url=$("#url").value.trim();if(!url){msg("Paste a link first.","error");return}
+ $("#inspect").disabled=true;msg("Checking link…");
+ try{
+  const r=await fetch("/api/info",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({url})});
+  const d=await r.json();if(!r.ok)throw Error(d.detail||"This link could not be checked.");
+  if(d.action==="external"){ $("#hostbox").classList.remove("hidden");$("#hosttext").textContent=d.message;$("#hostlink").href=d.url;$("#result").classList.add("hidden");msg("This host is best downloaded from its own page.");return}
+  $("#hostbox").classList.add("hidden");$("#result").classList.remove("hidden");
+  $("#title").textContent=d.title||"Untitled media";$("#channel").textContent=d.creator_label?(d.creator_label+": "+(d.creator||"Unknown")+(d.followers!=null?" · "+Number(d.followers).toLocaleString()+" "+(d.metric_label||"followers"):"")):(d.creator||"");
+  $("#duration").textContent=d.duration?("Duration: "+Math.floor(d.duration/60)+"m "+Math.floor(d.duration%60)+"s"):"";
+  $("#stats").innerHTML="";if(d.filesize)$("#stats").innerHTML+=`<span class="stat">Size: ${fmt(d.filesize)}</span>`;if(d.platform)$("#stats").innerHTML+=`<span class="stat">${d.platform}</span>`;if(d.is_playlist)$("#stats").innerHTML+=`<span class="stat">Playlist · ${d.entries||"?"} items</span>`;
+  if(d.thumbnail){$("#thumb").src=d.thumbnail;$("#thumb").classList.remove("hidden");$("#placeholder").classList.add("hidden")}else{$("#thumb").classList.add("hidden");$("#placeholder").classList.remove("hidden")}
+  $("#kind").value=d.is_playlist?"playlist":"video";$("#kind").disabled=!d.is_playlist;
+  msg("Link checked. Choose a format and start your download.","success");
+ }catch(e){msg(e.message,"error")}finally{$("#inspect").disabled=false}
+};
+$("#download").onclick=async()=>{
+ if(activeJob)return;$("#download").disabled=true;$("#save").classList.add("hidden");$("#progressbox").classList.remove("hidden");msg("Starting download…");
+ try{
+  const r=await fetch("/api/jobs",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({url:$("#url").value.trim(),kind:$("#kind").value,quality:$("#quality").value})});
+  const d=await r.json();if(!r.ok)throw Error(d.detail||"Could not start download.");activeJob=d.id;poll();
+ }catch(e){msg(e.message,"error");$("#download").disabled=false}
+};
+async function poll(){
+ if(!activeJob)return;
+ try{
+  const r=await fetch("/api/jobs/"+activeJob);const d=await r.json();if(!r.ok)throw Error(d.detail||"Progress unavailable");
+  const pct=Math.max(0,Math.min(100,d.percent||0));$("#fill").style.width=pct+"%";$("#percent").textContent=pct.toFixed(1)+"%";$("#state").textContent=d.status||"Working";$("#amount").textContent=(d.downloaded?fmt(d.downloaded):"")+(d.total?" / "+fmt(d.total):"");$("#speed").textContent=d.speed?fmt(d.speed)+"/s":"";
+  if(d.status==="finished"){msg("Your file is ready. Download it to your device.","success");$("#save").href="/api/jobs/"+activeJob+"/file";$("#save").download=d.filename||"download";$("#save").textContent="⬇ Download "+(d.filename||"file");$("#save").classList.remove("hidden");$("#download").disabled=false;return}
+  if(d.status==="error"){throw Error(d.error||"Download failed.")}
+  pollTimer=setTimeout(poll,900);
+ }catch(e){msg(e.message,"error");$("#download").disabled=false;activeJob=null}
+}
+</script>
+</body></html>
