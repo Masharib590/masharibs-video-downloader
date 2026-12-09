@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: masharibs-video-downloader
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
